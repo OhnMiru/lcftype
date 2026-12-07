@@ -93,7 +93,7 @@ function renderAuthorPage(profile, articles, isSubscribed = false, isOwnProfile 
 
   if (!main) return;
 
-  const avatarUrl = profile.avatar || null;
+  const avatarUrl = null;
   const avatarLetter = profile.username?.charAt(0)?.toUpperCase() || '?';
   const bio = profile.bio || null;
 
