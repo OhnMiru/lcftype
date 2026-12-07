@@ -975,7 +975,7 @@ async function openProfile() {
     console.log('Profile data:', { stats, articles, comments, donationSettings, subscribersData });
 
     const first = p.username.trim().charAt(0).toUpperCase();
-    const avatar = p.avatar || null;
+    const avatar = null;
     const bio = p.bio || null;
     const donationLink = donationSettings?.donation_link || '';
     const isDonationEnabled = donationSettings?.is_enabled || false;
