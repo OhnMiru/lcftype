@@ -234,7 +234,7 @@ function renderComment(
     comment.author_name ||
     'Пользователь';
 
-  const avatar = comment.author_avatar || null;
+  const avatar = null;
   const avatarLetter = authorName.charAt(0).toUpperCase();
   
   const isOwner = isCommentOwner(comment);
