@@ -285,6 +285,15 @@ function setBackButton(
   }
 }
 
+// Уменьшенная версия картинки Cloudinary (для ленты, аватарок)
+function imgThumb(url, w = 600) {
+  if (!url || !url.includes('res.cloudinary.com')) return url;
+  return url.replace(
+    '/upload/f_auto,q_auto/',
+    /upload/f_auto,q_auto,w_${w}/
+  );
+}
+
 
 // =========================================================
 // ЧЕРНОВИКИ — НОВАЯ СИСТЕМА
