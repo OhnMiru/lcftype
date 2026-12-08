@@ -612,42 +612,6 @@ async function canAcceptDonations(userId) {
 
 
 // =========================================================
-// ЗАГРУЗКА АВАТАРКИ
-// =========================================================
-
-
-// =========================================================
-// Загрузить аватарку
-// =========================================================
-
-async function uploadAvatar(file) {
-  try {
-    // Используем функцию compressImageFile из editor.js
-    // Если она недоступна, используем uploadImage напрямую
-    let dataUrl;
-    
-    if (typeof compressImageFile === 'function') {
-      dataUrl = await compressImageFile(file, 400, 0.9);
-    } else {
-      // Fallback: читаем файл как DataURL
-      dataUrl = await new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = (e) => resolve(e.target.result);
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-      });
-    }
-    
-    const url = await uploadImage(dataUrl, 'avatar.jpg');
-    return url;
-  } catch (e) {
-    console.error('uploadAvatar error:', e);
-    throw new Error('Не удалось загрузить аватарку');
-  }
-}
-
-
-// =========================================================
 // ЧЕРНОВИКИ (НЕСКОЛЬКО) — ДОПОЛНИТЕЛЬНЫЕ API
 // =========================================================
 
