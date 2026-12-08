@@ -407,8 +407,6 @@ function openUsernameDialog(currentUsername) {
       save.textContent = 'Сохраняем…';
 
       try {
-        // !!! ВАЖНО: Диалог возвращает только ник, НЕ сохраняет сам !!!
-        // Тост "Ник сохранён" убран — его показывает вызывающий код
         resolve(username);
         overlay.remove();
       } catch (e) {
@@ -980,30 +978,6 @@ async function openProfile() {
     `;
 
     // === Привязываем события ===
-
-    // Изменить аватарку
-    document.getElementById('changeAvatarBtn').onclick = async () => {
-      const result = await openAvatarDialog(avatar);
-      
-      if (result === 'cancel') return;
-      
-      try {
-        let avatarUrl = null;
-        
-        if (result !== null) {
-          avatarUrl = await uploadImage(result, 'avatar.jpg');
-        }
-        
-        await saveProfile(p.username, avatarUrl, bio);
-        
-        showToast(avatarUrl ? 'Аватарка обновлена' : 'Аватарка удалена');
-        openProfile();
-        
-      } catch (e) {
-        console.error('save avatar error:', e);
-        showToast(e.message || 'Не удалось сохранить аватарку');
-      }
-    };
 
     // Изменить ник
     document.getElementById('changeUsernameBtn').onclick = async () => {
