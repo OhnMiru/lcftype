@@ -836,9 +836,6 @@ async function openProfile() {
                 ${escapeHtml(first || '?')}
               </div>
             `}
-            <button class="profile-avatar-edit" id="changeAvatarBtn" title="Изменить аватарку">
-              ✎
-            </button>
           </div>
 
           <div class="profile-label">
